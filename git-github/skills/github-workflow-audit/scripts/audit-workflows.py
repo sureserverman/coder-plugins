@@ -220,6 +220,49 @@ def check_improvements(path, data, raw):
     if "concurrency" not in data:
         add("INFO", path.name, 1, "no top-level concurrency: — duplicate runs possible")
 
+COSTLY_RUNNER = re.compile(r"\b(macos|windows)-", re.I)
+GATED = re.compile(r"refs/tags|ref_type|workflow_dispatch")
+
+def check_cost(path, data, raw):
+    """Runner-minute waste: macOS bills 10x Linux, Windows 2x; a hung job runs 6 hours."""
+    if not data:
+        return
+    on = data.get("on", data.get(True))
+    if isinstance(on, str):
+        on = {on: None}
+    elif isinstance(on, list):
+        on = {k: None for k in on}
+    elif not isinstance(on, dict):
+        return
+    push = on.get("push", False) if "push" in on else False
+    push_every_branch = "push" in on and not (
+        isinstance(push, dict) and any(k in push for k in ("branches", "branches-ignore", "tags", "tags-ignore"))
+    )
+    if push_every_branch:
+        twice = " and pull_request, so a PR branch runs twice per commit" if "pull_request" in on else ""
+        add("WARN", path.name, line_of(raw, "push"),
+            f"push trigger has no branches/tags filter: runs on every branch{twice} — use branches: [<default>]")
+    push_tags_only = isinstance(push, dict) and "tags" in push and "branches" not in push
+    every_commit = ("push" in on and not push_tags_only) or "pull_request" in on
+    if every_commit:
+        for jn, job in (data.get("jobs") or {}).items():
+            if not isinstance(job, dict) or "uses" in job:
+                continue
+            text = yaml.safe_dump({"runs-on": job.get("runs-on"), "strategy": job.get("strategy")})
+            cond = str(job.get("if", ""))
+            gated = GATED.search(yaml.safe_dump(job)) and "pull_request" not in cond
+            if COSTLY_RUNNER.search(text) and not gated:
+                add("WARN", path.name, line_of(raw, jn + ":"),
+                    f"job {jn}: macOS/Windows runner on every push/PR (macOS bills 10x Linux) — "
+                    "run it on release tags and workflow_dispatch only")
+    sched = on.get("schedule") or []
+    for entry in sched if isinstance(sched, list) else []:
+        cron = (entry or {}).get("cron", "") if isinstance(entry, dict) else ""
+        f = cron.split()
+        if len(f) == 5 and f[2] == "*" and f[4] == "*":
+            add("INFO", path.name, line_of(raw, cron),
+                f"schedule runs daily or more often ({cron}) — weekly is usually enough")
+
 def check_cross(files, parsed):
     # Reusable workflow coverage
     callers_ref = set()
@@ -260,6 +303,7 @@ def main():
         check_security(f, data, raw)
         check_logic(f, data, raw)
         check_improvements(f, data, raw)
+        check_cost(f, data, raw)
     # Version check last (slowest — network calls)
     for f, (data, raw) in parsed.items():
         if data:
@@ -278,7 +322,8 @@ def main():
     infos = sum(1 for s, *_ in findings if s == "INFO")
     print(f"\nERRORS: {errs}   WARNINGS: {warns}   INFO: {infos}")
     print("\nNote: sections covered automatically — YAML parse, job/step structure, action-version currency,")
-    print("expression injection, mutable refs, secret echoes, malformed if:, needs DAG, timeouts/concurrency.")
+    print("expression injection, mutable refs, secret echoes, malformed if:, needs DAG, timeouts/concurrency,")
+    print("runner cost (unfiltered push, macOS/Windows on every push/PR, daily schedules).")
     print("Re-read SKILL.md for manual checks needing judgment (reusable workflow input/secret matching,")
     print("artifact name uniqueness across jobs, continue-on-error intent, parallelization opportunities).")
     sys.exit(1 if errs else 0)

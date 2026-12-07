@@ -23,8 +23,19 @@ The script decides: YAML parse, `on:`/`runs-on:`/`uses:` structure, outdated
 majors and mutable refs (`@main`), expression injection in `run:`, echoed
 secrets, possible hardcoded credentials, `write-all` or missing `permissions:`,
 malformed `if:`, same-step `GITHUB_ENV` reads, missing `needs:` targets,
-missing `timeout-minutes`/`concurrency`, unreferenced reusable workflows. Do
-not re-check these by hand.
+missing `timeout-minutes`/`concurrency`, unreferenced reusable workflows, and
+runner cost: `push` with no branch/tag filter (`gha-cost-unfiltered-push`),
+macOS/Windows jobs that run on every push or PR (`gha-cost-costly-runner`), and
+daily-or-faster schedules (`gha-cost-frequent-schedule`). Do not re-check these
+by hand.
+
+When you fix or write a workflow, the cost rules are: push on the default
+branch plus `pull_request`; macOS/Windows only on release tags and
+`workflow_dispatch` (a macOS minute bills 10 Linux minutes); `timeout-minutes`
+on every job at about 2x the slowest successful run, minimum 10; CI workflows
+cancel superseded runs, releases and deploys never do; schedules weekly at
+most. A project-recorded decision that keeps a macOS job on PRs wins over these
+defaults — report it as INFO, don't "fix" it.
 
 ## 2. Judge what the script cannot
 
