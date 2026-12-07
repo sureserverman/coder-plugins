@@ -68,6 +68,9 @@ rule_for() {
     *"GITHUB_ENV"*)                       echo "gha-github-env-same-step" ;;
     *"needs:"*|*"not defined"*)           echo "gha-needs-undefined" ;;
     *"no timeout-minutes"*)               echo "gha-no-timeout" ;;
+    *"no branches/tags filter"*)          echo "gha-cost-unfiltered-push" ;;
+    *"macOS/Windows runner"*)             echo "gha-cost-costly-runner" ;;
+    *"schedule runs daily"*)              echo "gha-cost-frequent-schedule" ;;
     *"concurrency"*)                      echo "gha-no-concurrency" ;;
     *"reusable workflow not referenced"*) echo "gha-unreferenced-reusable" ;;
     *) case "$sev" in
