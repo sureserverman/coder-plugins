@@ -12,6 +12,7 @@ name: validate-business-scan
 
 on:
   push:
+    branches: [main]
     paths:
       - 'business/scripts/**'
       - 'business/skills/**'
@@ -25,9 +26,14 @@ on:
       - 'business/agents/**'
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

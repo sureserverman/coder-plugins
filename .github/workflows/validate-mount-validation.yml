@@ -13,6 +13,7 @@ name: validate-mount-validation
 
 on:
   push:
+    branches: [main]
     paths:
       - 'android-dev/skills/android-mcp-orchestrator/scripts/up.sh'
       - 'android-dev/skills/android-mcp-orchestrator/scripts/tests/test-mount-validation.sh'
@@ -24,9 +25,14 @@ on:
       - 'android-dev/infrastructure/compose.yaml'
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Check up.sh syntax
