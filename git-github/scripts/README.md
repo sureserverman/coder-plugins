@@ -44,6 +44,9 @@ Rule-ids (mapped from the Python's `ERROR`/`WARN`/`INFO` rows):
 | `gha-needs-undefined` | `needs:` references an undefined job |
 | `gha-no-timeout` | job without `timeout-minutes` |
 | `gha-no-concurrency` | no top-level `concurrency:` |
+| `gha-cost-unfiltered-push` | `push` trigger with no branches/tags filter (runs on every branch; twice per PR commit with `pull_request`) |
+| `gha-cost-costly-runner` | macOS/Windows job that runs on every push or PR instead of release tags and `workflow_dispatch` |
+| `gha-cost-frequent-schedule` | `schedule` cron that runs daily or more often |
 | `gha-unreferenced-reusable` | reusable workflow no caller references |
 
 Cross-workflow parity, reusable-workflow input/secret matching, and fix
