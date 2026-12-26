@@ -32,10 +32,8 @@
 # would fail the check that proves it is.
 business/skills/assess/SKILL.md:DEIXIS-POSITIONAL:per above
 business/skills/business-plan/SKILL.md:DEIXIS-POSITIONAL:research below
-git-github/skills/code-comment-audit/SKILL.md:DEIXIS-POSITIONAL:docblock above
 git-github/skills/gate-audit/SKILL.md:DEIXIS-POSITIONAL:checks above
 git-github/skills/gate-audit/SKILL.md:DEIXIS-POSITIONAL:jank above
-git-github/skills/request-external-reviews/SKILL.md:DEIXIS-POSITIONAL:matrix below
 i18n/skills/i18n-audit/SKILL.md:DEIXIS-POSITIONAL:phases above
 infra-build/skills/build-readiness-check/SKILL.md:DEIXIS-POSITIONAL:checks below
 infra-build/skills/publish-images-register/SKILL.md:DEIXIS-POSITIONAL:forms below

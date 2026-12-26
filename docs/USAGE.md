@@ -5,7 +5,8 @@ Each plugin's own README documents its components (per
 single README can: how the pieces **compose** into an end-to-end flow.
 
 Most flows here cross plugin boundaries — that is the interesting case, and the one a
-README structurally cannot describe. One does not, and deliberately: **flow 7** (the
+README structurally cannot describe. Two do not, and deliberately. **Flow 10** (not
+enabling everything) names one plugin only as its example. **Flow 7** (the
 decisions register) is a *layer* rather than a pipeline, and lives entirely in `planning`. It
 is here because it is cross-cutting in scope — it operates over every project in the
 portfolio — not because it is cross-plugin. (Flow 6, knowing what to work on, was the other
@@ -91,9 +92,7 @@ takes the status-line copy out.
 The plan is green; shipping it is `git-github`'s half of the loop. The built-in `/code-review` audits the
 branch diff as one piece — the per-task reviews only ever saw a task at a time — and
 `gate-audit` sweeps it for faked verification: stubbed gates, tests that never ran,
-hidden exclusions. When the branch lands, `release-tag` cuts the tag and drafts notes from
-the changelog. It fires only when you ask, and gates on an explicit "yes", once before
-tagging and again before pushing.
+hidden exclusions.
 
 **Cross-cutting the whole flow:** `honest-gates` defines what a gate may claim.
 
@@ -105,8 +104,6 @@ Flow 1 with a platform under it. The `planning` loop stays in charge; `android-d
 attaches at the points where the platform actually matters.
 
 ```text
-/loadout set android
-
 "add a settings screen with a dark-mode toggle"
 ```
 
@@ -148,8 +145,6 @@ in-container MCP server, brought up and torn down per task:
 Two plugins and a register, because an extension is judged by a reviewer who is not you.
 
 ```text
-/loadout set web-ext
-
 "build a Firefox extension that rewrites tracking URLs"
 ```
 
@@ -299,7 +294,6 @@ stage gate that **fails** on an uncited contradiction.
 ```text
 /code-review                     # built-in: authoritative local review of your diff
 /git-github:gate-audit           # did those gates actually run, or just claim to?
-/git-github:release-tag v1.4.0   # confirms before tagging, and again before pushing
 ```
 
 Then registration and announcement:
@@ -311,9 +305,9 @@ Then registration and announcement:
 ```
 
 `/promote-release` is `release-promo`'s front door: it decides which channels a release is
-even eligible for, then drafts each channel's post in the session from that channel's
-house-style skill — `hackernews-show-hn`, `lobsters-post`, `reddit-promo`,
-`fediverse-post`, `twim-submission`. It **drafts and never posts**, which is the same
+even eligible for, then drafts each channel's post in the session. Reddit and This Week
+in Matrix drafts follow a house-style skill (`reddit-promo`, `twim-submission`); Show HN,
+Lobsters and Fediverse drafts follow the platform's own rules. It **drafts and never posts**, which is the same
 report-only posture `compass` takes toward work.
 
 ---
@@ -341,20 +335,8 @@ single business case via a manifest under `Portfolio/business-groups/<slug>/`.
 ## 10. You don't have to enable everything
 
 Enabled plugins cost context: every skill/agent/command description is injected at session
-start whether or not you use it. Two mechanisms keep that bounded.
-
-**`loadout`** — a per-project sticky baseline plus task overlays:
-
-```text
-/loadout set rust
-/loadout add security-audit
-```
-
-Applies to your **next** session; Claude Code reads `enabledPlugins` once at startup.
-loadout writes "off" entries by default and omits plugins installed and enabled at user scope,
-because a local "on" entry pins that plugin's version for the project. It writes "on" only when
-nothing else enables a plugin, and warns. `/loadout unpin` removes pins left
-by older loadout versions.
+start whether or not you use it. Enable only the plugins you use; Claude Code reads
+`enabledPlugins` once at startup.
 
 **`capability-index.json`** — lets one skill or agent be resolved **from disk without
 enabling its plugin**. Plan execution uses it on its dispatch path, so a dispatched
@@ -374,5 +356,4 @@ enablement rather than degrading silently.
 | Global roll-ups | `<vault_dir>/Portfolio/global-*.md` |
 | Behavior contracts | `<repo>/docs/workflows/` |
 | Live plan progress | `<repo>/.claude/plan-progress.json` (ephemeral, gitignored) |
-| Per-project loadout | `<repo>/.claude/loadout.json` (committed) |
 | Review and security reports | **local only — gitignored, never committed** |

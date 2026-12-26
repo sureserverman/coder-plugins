@@ -1,6 +1,0 @@
-{
-  "description": "Android / Kotlin / Jetpack Compose project baseline.",
-  "plugins": [
-    "android-dev@coder-plugins"
-  ]
-}

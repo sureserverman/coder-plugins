@@ -1,9 +1,0 @@
-{
-  "description": "Plugins enabled in every project, regardless of tech or task. Keep this list short \u2014 anything here adds a description line to every session.",
-  "plugins": [
-    "git-github@coder-plugins",
-    "planning@staged-planning",
-    "vault-context@obsidian-wiki",
-    "vault-portfolio@obsidian-wiki"
-  ]
-}

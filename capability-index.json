@@ -151,16 +151,6 @@
       "requires_enablement": false
     },
     {
-      "description": "Use when the user asks to add, review, or audit code comments that explain project workflow or non-obvious choices across a codebase \u2014 magic numbers, ordering constraints, workarounds, or un-introduced entry points",
-      "disable_model_invocation": false,
-      "kind": "skill",
-      "model": null,
-      "name": "code-comment-audit",
-      "path": "git-github/skills/code-comment-audit/SKILL.md",
-      "plugin": "git-github",
-      "requires_enablement": false
-    },
-    {
       "description": "Audit a repo or diff for faked verification \u2014 stubbed gates, tests that never ran, fabricated evidence, and hidden exclusions. Use at stage boundaries, before declaring work done, when reviewing someone else's \"all gates green\" claim, or when a build looks suspiciously passing.",
       "disable_model_invocation": false,
       "kind": "skill",
@@ -181,42 +171,12 @@
       "requires_enablement": false
     },
     {
-      "description": "Use when the user explicitly asks to cut a release tag \u2014 \"tag a release\", \"cut v1.4.0\", \"create a release tag\", \"draft release notes from the changelog\". Asks before tagging and again before pushing. Does NOT trigger on its own, does NOT force-push, does NOT delete or move existing tags.",
-      "disable_model_invocation": false,
-      "kind": "skill",
-      "model": null,
-      "name": "release-tag",
-      "path": "git-github/skills/release-tag/SKILL.md",
-      "plugin": "git-github",
-      "requires_enablement": false
-    },
-    {
       "description": "Use to sweep every portfolio project's GitHub repo for failed workflows, open issues, stale PRs, and security alerts, then triage picked findings into per-project backlogs. Triggers on \"check github health\", \"repo health sweep\", \"portfolio CI status\". Report-first \u2014 writes only what the user picks.",
       "disable_model_invocation": false,
       "kind": "skill",
       "model": null,
       "name": "repo-health",
       "path": "git-github/skills/repo-health/SKILL.md",
-      "plugin": "git-github",
-      "requires_enablement": false
-    },
-    {
-      "description": "Use when the user asks for a second opinion, cross-tool review, or multi-model review of a diff. Triggers: \"get reviews from other tools\", \"second opinion on this diff\", \"cross-check this change\", \"multi-model review\". For a single authoritative local review, use code-review instead.",
-      "disable_model_invocation": false,
-      "kind": "skill",
-      "model": null,
-      "name": "request-external-reviews",
-      "path": "git-github/skills/request-external-reviews/SKILL.md",
-      "plugin": "git-github",
-      "requires_enablement": false
-    },
-    {
-      "description": "Use when reviewing, auditing, or improving a project's README.md \u2014 also triggers on \"my readme is a mess\", \"clean up the readme\", \"the readme is too long\", \"readme feels off\", \"make the readme nicer\", or a user sharing a README and asking what's wrong with it",
-      "disable_model_invocation": false,
-      "kind": "skill",
-      "model": null,
-      "name": "review-readme",
-      "path": "git-github/skills/review-readme/SKILL.md",
       "plugin": "git-github",
       "requires_enablement": false
     },
@@ -291,52 +251,12 @@
       "requires_enablement": false
     },
     {
-      "description": "Show, set, or change the plugin loadout for the current project. Layers a sticky tech baseline with on-demand task overlays.",
-      "disable_model_invocation": false,
-      "kind": "command",
-      "model": "inherit",
-      "name": "loadout",
-      "path": "loadout/commands/loadout.md",
-      "plugin": "loadout",
-      "requires_enablement": true
-    },
-    {
       "description": "Survey the current repo, pick eligible promotion channels (Reddit, TWIM, HN Show HN, Lobsters, Fediverse), and draft one post per channel for review. Does not post anywhere.",
       "disable_model_invocation": false,
       "kind": "command",
       "model": "inherit",
       "name": "promote-release",
       "path": "release-promo/commands/promote-release.md",
-      "plugin": "release-promo",
-      "requires_enablement": false
-    },
-    {
-      "description": "Drafts a Mastodon or Fediverse toot announcing a software release. Triggers on \"draft a Mastodon post\", \"post on Fediverse\", \"toot this release\", \"share on Mastodon\", or \"Fediverse announcement\" \u2014 hashtags, content warnings, alt text, and the 500-char limit for instances like fosstodon.org.",
-      "disable_model_invocation": true,
-      "kind": "skill",
-      "model": null,
-      "name": "fediverse-post",
-      "path": "release-promo/skills/fediverse-post/SKILL.md",
-      "plugin": "release-promo",
-      "requires_enablement": false
-    },
-    {
-      "description": "Drafts a Hacker News \"Show HN\" submission for a project that readers can run, install, or use today. Triggers on \"draft a Show HN\", \"post on Hacker News\", \"submit to HN\", or \"hackernews submission\" \u2014 encodes Show HN eligibility, title rules, and first-comment conventions.",
-      "disable_model_invocation": true,
-      "kind": "skill",
-      "model": null,
-      "name": "hackernews-show-hn",
-      "path": "release-promo/skills/hackernews-show-hn/SKILL.md",
-      "plugin": "release-promo",
-      "requires_enablement": false
-    },
-    {
-      "description": "Drafts a Lobsters submission for a software release, library, or substantive technical write-up. Triggers on \"post on Lobsters\", \"submit to lobste.rs\", \"draft a Lobsters submission\", or \"share on Lobsters\" \u2014 covers tag selection, the show/ask convention, and the invite-only culture.",
-      "disable_model_invocation": true,
-      "kind": "skill",
-      "model": null,
-      "name": "lobsters-post",
-      "path": "release-promo/skills/lobsters-post/SKILL.md",
       "plugin": "release-promo",
       "requires_enablement": false
     },

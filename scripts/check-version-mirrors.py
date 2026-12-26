@@ -35,9 +35,9 @@ The CHANGELOG class was missed by the first cut of this script, and a review cau
 it in the state that proves the point: `business/CHANGELOG.md` declared itself the
 record of "All notable changes" while its top entry sat at 0.6.0 against a shipped
 0.6.3 — three unrecorded releases, the newest made by the very task that claimed to
-have swept "all mirror sites". It has a real consumer:
-`git-github/skills/release-tag/SKILL.md` sources a tag message from the top entry
-"if one exists", so a stale changelog produces a tag describing the wrong release.
+have swept "all mirror sites". It had a real consumer: git-github's `release-tag`
+skill (retired 2026-12-26) sourced a tag message from the top entry "if one
+exists", so a stale changelog produced a tag describing the wrong release.
 
 The reasoning that skipped it the first time was that the file "records minor
 versions only" — 0.6.1 and 0.6.2 had no entries either. That read a gap as a
