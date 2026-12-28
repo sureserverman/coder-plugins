@@ -49,9 +49,9 @@ Apply these rules to build the channel set:
 | Android app | `reddit-promo` for r/AndroidDev (if dev-tool) or r/Android (if end-user) |
 | Privacy/Tor/Graphene tooling | `reddit-promo` for r/privacy, r/Tor, r/GrapheneOS as relevant |
 | Language-specific library or app | `reddit-promo` for the language sub (r/rust, r/golang, r/python, r/AndroidDev, etc.) |
-| Anything with a runnable demo / installable artifact | `hackernews-show-hn` |
-| User confirms Lobsters invite + prior participation | `lobsters-post` |
-| Default-on for any release | `fediverse-post` |
+| Anything with a runnable demo / installable artifact | Show HN |
+| User confirms Lobsters invite + prior participation | Lobsters |
+| Default-on for any release | Fediverse |
 | Default-on (general programming) | `reddit-promo` for r/programming **only if** the post can be technical-substantive, else r/SideProject or r/coolgithubprojects |
 
 Show the user the chosen channel list as a single bullet block before drafting. Let them remove channels.
@@ -64,9 +64,8 @@ Draft inline, in this session. For each chosen channel, Read that channel's SKIL
 |---|---|
 | r/<sub> | `${CLAUDE_PLUGIN_ROOT}/skills/reddit-promo/SKILL.md`, plus the reference it names for that sub |
 | TWIM | `${CLAUDE_PLUGIN_ROOT}/skills/twim-submission/SKILL.md` |
-| Show HN | `${CLAUDE_PLUGIN_ROOT}/skills/hackernews-show-hn/SKILL.md` |
-| Lobsters | `${CLAUDE_PLUGIN_ROOT}/skills/lobsters-post/SKILL.md` |
-| Fediverse | `${CLAUDE_PLUGIN_ROOT}/skills/fediverse-post/SKILL.md` |
+
+Show HN, Lobsters and Fediverse have no skill file: check the platform's current submission rules, then draft.
 
 The channel skills are `disable-model-invocation: true`: read them from disk, never invoke them. When a skill's skip rule applies (Show HN for vapor, Lobsters without prior participation, r/Android for a dev-only library), write `SKIP: <reason>` for that channel instead of a draft. If a channel skill cannot be read, write `SKIP: could not read <file>`; never draft from memory. Use only surveyed facts; leave `<TODO: …>` where one is missing.
 

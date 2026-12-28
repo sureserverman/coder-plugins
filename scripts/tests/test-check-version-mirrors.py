@@ -161,7 +161,7 @@ def cases():
 
 SHIPPED_PLUGINS = sorted([
     "android-dev", "browser-extensions", "business", "git-github", "i18n",
-    "infra-build", "loadout", "planning", "release-promo", "rust-dev",
+    "infra-build", "planning", "release-promo", "rust-dev",
 ])
 
 

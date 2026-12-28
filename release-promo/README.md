@@ -8,11 +8,10 @@ Drafts release-announcement posts for the platforms a project actually belongs o
 |---|---|---|
 | `reddit-promo` | Reddit (subreddit-aware) | You want a post tailored to subreddit rules. Includes Matrix subs (r/matrixprotocol, r/matrixdotorg), r/selfhosted, r/programming, r/opensource, r/SideProject, r/coolgithubprojects, language subs, topic subs (r/privacy, r/Tor, r/linux, r/commandline). |
 | `twim-submission` | This Week in Matrix | The project is a Matrix client/server/bridge/bot/library/MSC. |
-| `hackernews-show-hn` | Hacker News (Show HN) | The thing is something readers can run/use today, not vapor. |
-| `lobsters-post` | Lobsters | You have an invite and a focused, technically substantive announcement. |
-| `fediverse-post` | Mastodon / Fediverse | You want a 500-char toot with hashtags and CW where appropriate. |
 
-### All five channel skills are read by the command
+### Both channel skills are read by the command
+
+Show HN, Lobsters and Fediverse have no skill file: `/promote-release` drafts them from the platform's own current rules.
 
 Every skill in that table carries `disable-model-invocation: true`. Two consequences:
 

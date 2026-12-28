@@ -44,9 +44,6 @@ business/skills/business-plan/SKILL.md 11453
 #   references/competitive-analysis-method.md, loaded on demand, not here.
 # Lowered 11935 -> 11836 (-99 B) 2026-11-10, value-audit Task 1.5: the announce line is gone.
 business/skills/market-research/SKILL.md 11836
-# Lowered 10838 -> 9700 (-1138 B) 2026-10-15, crutch-retirement Task 1.1: the cheap scanner-delegation section is gone.
-# Lowered 9700 -> 4164 (-5536 B) 2026-11-10, value-audit Stage 3: reduced to what a current model cannot supply.
-git-github/skills/code-comment-audit/SKILL.md 4164
 # Lowered 10750 -> 10662 (-88 B) 2026-11-10, value-audit Task 1.5: the announce line is gone.
 business/skills/track/SKILL.md 10662
 # Lowered 10371 -> 3127 (-7244 B) 2026-11-10, value-audit Stage 2: reduced to what a current model cannot supply.

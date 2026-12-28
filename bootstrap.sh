@@ -63,8 +63,7 @@ DEFAULTS=$(cat <<'JSON'
     "browser-extensions@coder-plugins": true,
     "infra-build@coder-plugins": true,
     "planning@staged-planning": true,
-    "vault-portfolio@obsidian-wiki": true,
-    "loadout@coder-plugins": true
+    "vault-portfolio@obsidian-wiki": true
   }
 }
 JSON
@@ -89,10 +88,10 @@ info "merged recommended defaults into $SETTINGS"
 info ""
 info "Defaults applied for keys you did not already have:"
 info "  - 4 marketplaces registered (coder-plugins, agent-tooling, obsidian-wiki, sec-audit-marketplace)"
-info "  - 8 coder-plugins enabled (rust-dev, android-dev, git-github,"
-info "    release-promo, browser-extensions, infra-build, planning, loadout)"
+info "  - 7 coder-plugins enabled (rust-dev, android-dev, git-github,"
+info "    release-promo, browser-extensions, infra-build, planning)"
 info "  - agent-tooling (plugin-dev + platform siblings), obsidian-wiki, and"
 info "    sec-audit-marketplace are registered but their plugins are not enabled —"
-info "    flip them on per-machine with /plugin or per-project with /loadout once installed."
+info "    flip them on per-machine with /plugin once installed."
 info ""
 info "Restart Claude Code (or /reload-plugins in an active session) to apply."
