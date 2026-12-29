@@ -253,7 +253,7 @@ def scan_roots():
     if env:
         roots = [r for r in env.split(":") if r]
     else:
-        roots = [os.path.expanduser("~"), "/tmp", "/var/tmp", "/mnt/vault"]
+        roots = [os.path.expanduser("~"), "/tmp", "/var/tmp"]
     missing = [r for r in roots if not os.path.isdir(r)]
     if missing or not roots:
         raise Refused(f"scan root(s) {missing or '(none)'} do not exist; the scan would skip them and the run "
