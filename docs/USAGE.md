@@ -25,7 +25,7 @@ The core loop. Five skills in the `planning` plugin carry an idea to a green bra
 `git-github` takes it the rest of the way — review, commit, PR.
 
 ```text
-/plugin marketplace add sureserverman/staged-planning
+/plugin marketplace add sureserverman/remote-agents
 /plugin install planning@staged-planning
 
 "I want to add offline sync"
@@ -200,7 +200,7 @@ check. Extension locales feed flow 3's AMO preflight the same way.
 
 This is the mechanism the other flows lean on. When `executing-plans` reaches independent
 tasks, it runs one agent per task — and picks each agent from
-`stack-routing.md` (in [staged-planning](https://github.com/sureserverman/staged-planning)'s
+`stack-routing.md` (in [remote-agents](https://github.com/sureserverman/remote-agents/tree/main/planning)'s
 `executing-plans` skill)
 rather than defaulting everything to a generalist:
 

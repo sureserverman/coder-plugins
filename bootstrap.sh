@@ -52,7 +52,7 @@ DEFAULTS=$(cat <<'JSON'
       "source": { "source": "github", "repo": "sureserverman/sec-audit" }
     },
     "staged-planning": {
-      "source": { "source": "github", "repo": "sureserverman/staged-planning" }
+      "source": { "source": "github", "repo": "sureserverman/remote-agents" }
     }
   },
   "enabledPlugins": {

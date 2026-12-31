@@ -19,7 +19,7 @@ A Claude Code plugin marketplace hosting opinionated, language- and platform-spe
 
 | Plugin | What you get |
 |--------|--------------|
-| [`planning`](https://github.com/sureserverman/staged-planning) | Moved to [staged-planning](https://github.com/sureserverman/staged-planning); this marketplace's `planning` entry is a redirect that installs it from there. Idea → validated design → staged plan → gated execution. Portfolio and compass moved to `vault-portfolio@obsidian-wiki`. |
+| [`planning`](https://github.com/sureserverman/remote-agents/tree/main/planning) | Moved to [remote-agents](https://github.com/sureserverman/remote-agents/tree/main/planning), folder `planning/`; this marketplace's `planning` entry is a redirect that installs it from there. Idea → validated design → staged plan → gated execution. Portfolio and compass moved to `vault-portfolio@obsidian-wiki`. |
 | [`business`](./business) | Business-planning pipeline, sibling to `planning`: assess viability, revenue-model, deep cited market-research, compose a full business plan, launch, track, portfolio roll-up — over one project or a group of repos treated as one business project. |
 | [`git-github`](./git-github) | Everyday git/GitHub ops: gate audits, workflow audits, repo-health sweeps. |
 | [`rust-dev`](./rust-dev) | Deterministic Rust lane: Cargo manifest checks, house-rule candidate scan, stack report, audit runner, behind `rust-dev-validate` and `rust-dev-stack-report`. The house rules and gotchas live in the vault stack page `Portfolio/stacks/rust.md`, which vault-context adds to Rust sessions. |
@@ -71,7 +71,7 @@ directly: "have the `market-researcher` agent research the market for this".
 A typical end-to-end flow with the `planning` plugin:
 
 ```text
-/plugin marketplace add sureserverman/staged-planning
+/plugin marketplace add sureserverman/remote-agents
 /plugin install planning@staged-planning
 "I want to add offline sync"    # brainstorming fires, validates a design
 "plan it"                       # planning-projects writes a staged plan with gates
