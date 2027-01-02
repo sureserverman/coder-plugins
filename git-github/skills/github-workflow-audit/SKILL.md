@@ -29,13 +29,17 @@ macOS/Windows jobs that run on every push or PR (`gha-cost-costly-runner`), and
 daily-or-faster schedules (`gha-cost-frequent-schedule`). Do not re-check these
 by hand.
 
-When you fix or write a workflow, the cost rules are: push on the default
-branch plus `pull_request`; macOS/Windows only on release tags and
-`workflow_dispatch` (a macOS minute bills 10 Linux minutes); `timeout-minutes`
+When you fix or write a workflow, the cost rules are: a CI workflow runs on
+`pull_request` and `workflow_dispatch`, with no `push` trigger, and one manual
+run comes before a release tag; a workflow that builds, publishes or deploys
+keeps its tag or push trigger; macOS/Windows only on `workflow_dispatch` and in
+release workflows (a macOS minute bills 10 Linux minutes); `timeout-minutes`
 on every job at about 2x the slowest successful run, minimum 10; CI workflows
 cancel superseded runs, releases and deploys never do; schedules weekly at
 most. A project-recorded decision that keeps a macOS job on PRs wins over these
-defaults — report it as INFO, don't "fix" it.
+defaults — report it as INFO, don't "fix" it. An older CI workflow that still
+runs on a push to the default branch is INFO too: changing it is the owner's
+call, and `workflow_dispatch` is added in the same change.
 
 ## 2. Judge what the script cannot
 

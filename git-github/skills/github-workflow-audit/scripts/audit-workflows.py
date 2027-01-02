@@ -254,7 +254,7 @@ def check_cost(path, data, raw):
             if COSTLY_RUNNER.search(text) and not gated:
                 add("WARN", path.name, line_of(raw, jn + ":"),
                     f"job {jn}: macOS/Windows runner on every push/PR (macOS bills 10x Linux) — "
-                    "run it on release tags and workflow_dispatch only")
+                    "run it on workflow_dispatch and in release workflows only")
     sched = on.get("schedule") or []
     for entry in sched if isinstance(sched, list) else []:
         cron = (entry or {}).get("cron", "") if isinstance(entry, dict) else ""
