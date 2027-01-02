@@ -53,8 +53,9 @@ jobs:
       # failure too, not a quieter pass. 43 since 2026-11-19: stack-knowledge
       # moved five skills and three references into vault stack pages, and the
       # live population fell from 55 to 47 (52 after the 2026-11-10 value audit,
-      # 90 before it; 150 before planning left).
+      # 90 before it; 150 before planning left). 40 since 2027-01-02: loadout and
+      # seven skills were retired on 2026-12-26.
       - name: No dead pointers or dangling deixis
-        run: python3 scripts/check-extraction-integrity.py --min-files 43
+        run: python3 scripts/check-extraction-integrity.py --min-files 40
       - name: No trunk over its ceiling, and no ceiling left stale
         run: python3 scripts/check-trunk-budget.py
